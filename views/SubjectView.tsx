@@ -48,18 +48,18 @@ const SubjectView: React.FC<SubjectViewProps> = ({ subjectName, data, onToggleTo
       {/* AI Report Section */}
       <div className="mt-6">
         <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center">
-                <Icon path={ReportIcon} className="w-5 h-5 text-indigo-600 mr-2"/>
-                <h2 className="text-lg font-semibold text-gray-700">AI Report</h2>
-            </div>
-            <button 
-                onClick={fetchReport} 
-                disabled={isLoadingReport} 
-                className="p-2 rounded-full hover:bg-indigo-100/80 active:bg-indigo-200/80 transition-colors disabled:opacity-50"
-                aria-label="Generate AI Report"
-            >
-                {isLoadingReport ? <Loader size="w-5 h-5" /> : <Icon path={RefreshIcon} className="w-5 h-5 text-indigo-600"/>}
-            </button>
+          <div className="flex items-center">
+            <Icon path={ReportIcon} className="w-5 h-5 text-indigo-600 mr-2" />
+            <h2 className="text-lg font-semibold text-gray-700">AI Report</h2>
+          </div>
+          <button
+            onClick={fetchReport}
+            disabled={isLoadingReport}
+            className="p-2 rounded-full hover:bg-indigo-100/80 active:bg-indigo-200/80 transition-colors disabled:opacity-50"
+            aria-label="Generate AI Report"
+          >
+            {isLoadingReport ? <Loader size="w-5 h-5" /> : <Icon path={RefreshIcon} className="w-5 h-5 text-indigo-600" />}
+          </button>
         </div>
         <div className="bg-white/70 backdrop-blur-sm rounded-xl p-4 shadow-md border border-gray-200/50 min-h-[10rem] flex items-center justify-center">
           {isLoadingReport ? (
@@ -84,47 +84,48 @@ const SubjectView: React.FC<SubjectViewProps> = ({ subjectName, data, onToggleTo
           )}
         </div>
       </div>
-      
+
       {/* To-Do List Section */}
       <div className="mt-8">
         <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center">
-                <Icon path={TodoIcon} className="w-5 h-5 text-indigo-600 mr-2"/>
-                <h2 className="text-lg font-semibold text-gray-700">To-Do List</h2>
-            </div>
-            <button 
-                onClick={() => setShowAddTodo(!showAddTodo)}
-                className="p-2 rounded-full hover:bg-indigo-100/80 active:bg-indigo-200/80 transition-colors"
-                aria-label="Add new todo"
-            >
-                <Icon path={PlusIcon} className="w-5 h-5 text-indigo-600"/>
-            </button>
+          <div className="flex items-center">
+            <Icon path={TodoIcon} className="w-5 h-5 text-indigo-600 mr-2" />
+            <h2 className="text-lg font-semibold text-gray-700">To-Do List</h2>
+          </div>
+          <button
+            onClick={() => setShowAddTodo(!showAddTodo)}
+            className="p-2 rounded-full bg-white shadow hover:bg-gray-50 active:bg-gray-100 transition"
+            aria-label="Add new todo"
+          >
+            <Icon path={PlusIcon} className="w-5 h-5 text-indigo-600" />
+          </button>
+
         </div>
         {showAddTodo && (
-            <div className="flex items-center space-x-2 p-2 bg-white/90 rounded-lg mb-3 shadow-sm border border-gray-200/50">
-                <input 
-                    type="text" 
-                    value={newTodoText} 
-                    onChange={e => setNewTodoText(e.target.value)}
-                    onKeyDown={e => e.key === 'Enter' && handleAddNewTodo()}
-                    placeholder="New task..."
-                    className="flex-grow bg-transparent focus:outline-none p-1 text-gray-700"
-                    autoFocus
-                />
-                <button 
-                    onClick={handleAddNewTodo} 
-                    className="bg-indigo-500 text-white rounded-md px-3 py-1 text-sm font-semibold hover:bg-indigo-600 transition-colors"
-                >
-                    Add
-                </button>
-            </div>
+          <div className="flex items-center space-x-2 p-2 bg-white/90 rounded-lg mb-3 shadow-sm border border-gray-200/50">
+            <input
+              type="text"
+              value={newTodoText}
+              onChange={e => setNewTodoText(e.target.value)}
+              onKeyDown={e => e.key === 'Enter' && handleAddNewTodo()}
+              placeholder="New task..."
+              className="flex-grow bg-transparent focus:outline-none p-1 text-gray-700"
+              autoFocus
+            />
+            <button
+              onClick={handleAddNewTodo}
+              className="bg-indigo-500 text-white rounded-md px-3 py-1 text-sm font-semibold hover:bg-indigo-600 transition-colors"
+            >
+              Add
+            </button>
+          </div>
         )}
         <div className="space-y-2">
           {data.todos.length > 0 ? (
             data.todos.map(item => (
-              <TodoItem 
-                key={item.id} 
-                item={item} 
+              <TodoItem
+                key={item.id}
+                item={item}
                 onToggle={onToggleTodo}
                 isProcessing={processingTodoId === item.id}
               />
@@ -138,21 +139,21 @@ const SubjectView: React.FC<SubjectViewProps> = ({ subjectName, data, onToggleTo
       {/* Chapters Section */}
       <div className="mt-8">
         <div className="flex items-center mb-3">
-            <Icon path={ChaptersIcon} className="w-5 h-5 text-indigo-600 mr-2"/>
-            <h2 className="text-lg font-semibold text-gray-700">Chapters</h2>
+          <Icon path={ChaptersIcon} className="w-5 h-5 text-indigo-600 mr-2" />
+          <h2 className="text-lg font-semibold text-gray-700">Chapters</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {data.chapters.length > 0 ? (
-            data.chapters.sort((a,b) => new Date(b.lastStudied).getTime() - new Date(a.lastStudied).getTime()).map(chapter => (
+            data.chapters.sort((a, b) => new Date(b.lastStudied).getTime() - new Date(a.lastStudied).getTime()).map(chapter => (
               <ChapterCard key={chapter.name} chapter={chapter} />
             ))
           ) : (
-             <div className="md:col-span-2 text-center py-10 px-4 bg-white/70 backdrop-blur-sm rounded-xl shadow-md border border-gray-200/50">
-                <Icon path={ChaptersIcon} className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                <h3 className="font-semibold text-gray-700">No Chapters Logged Yet</h3>
-                <p className="text-gray-500 text-sm mt-1">
-                    Go to the <strong className="font-medium text-indigo-500">Home</strong> tab to log your first study session!
-                </p>
+            <div className="md:col-span-2 text-center py-10 px-4 bg-white/70 backdrop-blur-sm rounded-xl shadow-md border border-gray-200/50">
+              <Icon path={ChaptersIcon} className="w-12 h-12 text-gray-300 mx-auto mb-3" />
+              <h3 className="font-semibold text-gray-700">No Chapters Logged Yet</h3>
+              <p className="text-gray-500 text-sm mt-1">
+                Go to the <strong className="font-medium text-indigo-500">Home</strong> tab to log your first study session!
+              </p>
             </div>
           )}
         </div>
