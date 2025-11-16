@@ -94,13 +94,11 @@ const SubjectView: React.FC<SubjectViewProps> = ({ subjectName, data, onToggleTo
           </div>
           <button
             onClick={() => setShowAddTodo(!showAddTodo)}
-            className="p-2 rounded-full bg-white shadow hover:bg-gray-50 active:bg-gray-100 transition-colors"
+            className="p-2 rounded-full hover:bg-indigo-100/80 active:bg-indigo-200/80 transition-colors"
             aria-label="Add new todo"
           >
-            <Icon path={PlusIcon} className="w-5 h-5 text-indigo-600" />
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="indigo"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z" /></svg>
           </button>
-
-
         </div>
         {showAddTodo && (
           <div className="flex items-center space-x-2 p-2 bg-white/90 rounded-lg mb-3 shadow-sm border border-gray-200/50">
