@@ -1,0 +1,5 @@
+{
+  "name": "JEE Progress Tracker AI",
+  "description": "A personal progress tracker for JEE aspirants, powered by AI. Log your daily studies, track chapter-wise progress in Physics, Chemistry, and Math, and get AI-driven feedback and reports to optimize your preparation.",
+  "requestFramePermissions": []
+}
