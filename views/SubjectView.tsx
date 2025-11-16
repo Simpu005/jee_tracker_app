@@ -94,11 +94,12 @@ const SubjectView: React.FC<SubjectViewProps> = ({ subjectName, data, onToggleTo
           </div>
           <button
             onClick={() => setShowAddTodo(!showAddTodo)}
-            className="p-2 rounded-full bg-white shadow hover:bg-gray-50 active:bg-gray-100 transition"
+            className="p-2 rounded-full bg-white shadow hover:bg-gray-50 active:bg-gray-100 transition-colors"
             aria-label="Add new todo"
           >
             <Icon path={PlusIcon} className="w-5 h-5 text-indigo-600" />
           </button>
+
 
         </div>
         {showAddTodo && (
